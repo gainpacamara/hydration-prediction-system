@@ -1,0 +1,141 @@
+{
+  "timestamp_utc": "2026-12-11T16:23:08.297393+00:00",
+  "target": "target_daily_water_intake_liters",
+  "features": [
+    "age_scaled",
+    "weight_kg_scaled",
+    "gender_female",
+    "gender_male",
+    "activity_ordinal",
+    "weather_ordinal",
+    "weight_x_activity_scaled",
+    "weight_x_weather_scaled",
+    "activity_x_weather"
+  ],
+  "split_sizes": {
+    "train": 20763,
+    "val": 4450,
+    "test": 4449
+  },
+  "train_mean_liters": 2.862,
+  "selected_alpha": 0.01,
+  "naive_mean_baseline": {
+    "train": {
+      "mae": 0.6818,
+      "rmse": 0.8263,
+      "r2": -0.0
+    },
+    "val": {
+      "mae": 0.6864,
+      "rmse": 0.8342,
+      "r2": -0.0002
+    },
+    "test": {
+      "mae": 0.6899,
+      "rmse": 0.8399,
+      "r2": -0.0
+    }
+  },
+  "ridge_linear_baseline": {
+    "train": {
+      "mae": 0.2597,
+      "rmse": 0.3091,
+      "r2": 0.86
+    },
+    "val": {
+      "mae": 0.2613,
+      "rmse": 0.3093,
+      "r2": 0.8625
+    },
+    "test": {
+      "mae": 0.2588,
+      "rmse": 0.3072,
+      "r2": 0.8662
+    }
+  },
+  "mae_reduction_vs_naive_pct": 62.49,
+  "test_bootstrap_95_ci": {
+    "mae_95_ci": [
+      0.2538,
+      0.2633
+    ],
+    "rmse_95_ci": [
+      0.3027,
+      0.3115
+    ],
+    "r2_95_ci": [
+      0.8602,
+      0.8714
+    ]
+  },
+  "model_weights": {
+    "intercept": 2.142576,
+    "coefficients": {
+      "age_scaled": -0.113981,
+      "weight_kg_scaled": 0.435819,
+      "gender_female": -0.001351,
+      "gender_male": 0.001351,
+      "activity_ordinal": 0.349187,
+      "weather_ordinal": 0.337183,
+      "weight_x_activity_scaled": 0.093556,
+      "weight_x_weather_scaled": 0.10774,
+      "activity_x_weather": 0.027733
+    }
+  },
+  "test_slice_metrics": {
+    "gender": {
+      "Female": {
+        "count": 2276,
+        "mae": 0.2549,
+        "rmse": 0.3038,
+        "r2": 0.8693
+      },
+      "Male": {
+        "count": 2173,
+        "mae": 0.2627,
+        "rmse": 0.3107,
+        "r2": 0.863
+      }
+    },
+    "activity": {
+      "High": {
+        "count": 1519,
+        "mae": 0.262,
+        "rmse": 0.3101,
+        "r2": 0.8464
+      },
+      "Low": {
+        "count": 1480,
+        "mae": 0.2498,
+        "rmse": 0.2982,
+        "r2": 0.8164
+      },
+      "Moderate": {
+        "count": 1450,
+        "mae": 0.2645,
+        "rmse": 0.313,
+        "r2": 0.8232
+      }
+    },
+    "weather": {
+      "Cold": {
+        "count": 1431,
+        "mae": 0.2528,
+        "rmse": 0.298,
+        "r2": 0.8131
+      },
+      "Hot": {
+        "count": 1533,
+        "mae": 0.2608,
+        "rmse": 0.3081,
+        "r2": 0.8412
+      },
+      "Normal": {
+        "count": 1485,
+        "mae": 0.2624,
+        "rmse": 0.3148,
+        "r2": 0.8189
+      }
+    }
+  }
+}
