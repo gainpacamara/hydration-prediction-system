@@ -8,3 +8,4 @@ venv/
 .pytest_cache/
 .DS_Store
 Thumbs.db
+.jira_discord_state.json
