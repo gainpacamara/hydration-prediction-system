@@ -1,0 +1,108 @@
+{
+  "timestamp_utc": "2026-12-11T13:43:45.014957+00:00",
+  "input_file": "data\\raw\\Daily_Water_Intake.csv",
+  "file_size_bytes": 1029217,
+  "sha256": "d788c51479a3705604c3b8b4b39fe4daecec55aaa93675cd49c15bf9dc63da56",
+  "schema_valid": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "status": "PASSED_WITH_DUPLICATES",
+  "summary": {
+    "total_rows": 30000,
+    "valid_rows": 30000,
+    "valid_unique_rows": 29662,
+    "invalid_rows": 0,
+    "exact_duplicate_rows": 338,
+    "duplicate_rate_pct": 1.127,
+    "total_field_errors": 0,
+    "validated_sample_rows": 1000,
+    "sample_seed": 42
+  },
+  "checks": {
+    "missing_values_by_column": {},
+    "inconsistent_units_by_column": {},
+    "invalid_numeric_by_column": {},
+    "out_of_range_by_column": {},
+    "invalid_category_by_column": {},
+    "whitespace_or_case_by_column": {},
+    "duplicate_row_line_examples": [
+      1693,
+      3697,
+      3976,
+      4252,
+      4327,
+      4636,
+      5185,
+      5260,
+      5429,
+      5863,
+      6035,
+      6091,
+      6123,
+      6173,
+      6419,
+      6488,
+      6555,
+      6694,
+      6810,
+      6814,
+      6834,
+      7145,
+      7727,
+      7732,
+      8007
+    ]
+  },
+  "distributions": {
+    "numeric": {
+      "Age": {
+        "count": 30000,
+        "min": 18.0,
+        "max": 69.0,
+        "mean": 43.4677,
+        "median": 43.0
+      },
+      "Weight (kg)": {
+        "count": 30000,
+        "min": 45.0,
+        "max": 109.0,
+        "mean": 76.8486,
+        "median": 77.0
+      },
+      "Daily Water Intake (liters)": {
+        "count": 30000,
+        "min": 1.5,
+        "max": 5.43,
+        "mean": 2.8524,
+        "median": 2.83
+      }
+    },
+    "categorical": {
+      "Gender": {
+        "Male": 15032,
+        "Female": 14968
+      },
+      "Physical Activity Level": {
+        "Moderate": 9920,
+        "High": 10069,
+        "Low": 10011
+      },
+      "Weather": {
+        "Hot": 10081,
+        "Normal": 9907,
+        "Cold": 10012
+      },
+      "Hydration Level": {
+        "Good": 23915,
+        "Poor": 6085
+      }
+    }
+  },
+  "leakage_and_target_audit": {
+    "rule_checked": "Daily Water Intake (liters) / Weight (kg) >= 0.03 => Good else Poor",
+    "rule_mismatches_on_valid_rows": 0,
+    "exact_deterministic_rule": true,
+    "guidance": "Exclude Hydration Level from input features when predicting Daily Water Intake (regression). Do not train a Hydration Level classifier with both Daily Water Intake and Weight as raw features without noting deterministic separability."
+  },
+  "issue_examples": []
+}

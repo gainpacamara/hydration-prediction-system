@@ -1,0 +1,50 @@
+{
+  "fitted_on_split": "train_only",
+  "seed": 42,
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "split_counts": {
+    "train": 20763,
+    "val": 4450,
+    "test": 4449
+  },
+  "ordinal_maps": {
+    "physical_activity_level": {
+      "Low": 0,
+      "Moderate": 1,
+      "High": 2
+    },
+    "weather": {
+      "Cold": 0,
+      "Normal": 1,
+      "Hot": 2
+    }
+  },
+  "target_binary_map": {
+    "hydration_level": {
+      "Poor": 0,
+      "Good": 1
+    }
+  },
+  "zscore_scaler_train_only": {
+    "age": {
+      "mean": 43.531137,
+      "std": 15.029504
+    },
+    "weight_kg": {
+      "mean": 77.120455,
+      "std": 18.636777
+    },
+    "weight_x_activity": {
+      "mean": 154.778259,
+      "std": 74.203064
+    },
+    "weight_x_weather": {
+      "mean": 154.591726,
+      "std": 74.930024
+    }
+  }
+}

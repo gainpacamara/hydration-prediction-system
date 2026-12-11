@@ -1,0 +1,29 @@
+{
+  "regression_features": [
+    "age_scaled",
+    "weight_kg_scaled",
+    "gender_female",
+    "gender_male",
+    "activity_ordinal",
+    "weather_ordinal",
+    "weight_x_activity_scaled",
+    "weight_x_weather_scaled",
+    "activity_x_weather"
+  ],
+  "classification_features_without_intake": [
+    "age_scaled",
+    "weight_kg_scaled",
+    "gender_female",
+    "gender_male",
+    "activity_ordinal",
+    "weather_ordinal",
+    "weight_x_activity_scaled",
+    "weight_x_weather_scaled",
+    "activity_x_weather"
+  ],
+  "targets": {
+    "regression": "target_daily_water_intake_liters",
+    "classification": "target_hydration_level_good"
+  },
+  "leakage_guard": "target_hydration_level_good is derived deterministically from daily_water_intake_liters / weight_kg >= 0.03. Never pass target_hydration_level_good as an input feature for regression, and never pass target_daily_water_intake_liters as an input feature when evaluating non-trivial hydration classification."
+}

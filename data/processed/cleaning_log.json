@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-11T13:48:41.306032+00:00",
+  "input_file": "data\\raw\\Daily_Water_Intake.csv",
+  "input_sha256": "d788c51479a3705604c3b8b4b39fe4daecec55aaa93675cd49c15bf9dc63da56",
+  "summary": {
+    "raw_rows": 30000,
+    "dropped_missing_rows": 0,
+    "dropped_invalid_rows": 0,
+    "exact_duplicates_removed": 338,
+    "cleaned_rows": 29662,
+    "retention_rate_pct": 98.873
+  },
+  "normalizations_applied": {},
+  "drop_reasons": {},
+  "outlier_audit_iqr": {
+    "age": {
+      "q1": 30.0,
+      "q3": 56.0,
+      "iqr": 26.0,
+      "lower_fence": -9.0,
+      "upper_fence": 95.0,
+      "outlier_count": 0,
+      "outlier_min": null,
+      "outlier_max": null
+    },
+    "weight_kg": {
+      "q1": 61.0,
+      "q3": 93.0,
+      "iqr": 32.0,
+      "lower_fence": 13.0,
+      "upper_fence": 141.0,
+      "outlier_count": 0,
+      "outlier_min": null,
+      "outlier_max": null
+    },
+    "daily_water_intake_liters": {
+      "q1": 2.23,
+      "q3": 3.45,
+      "iqr": 1.22,
+      "lower_fence": 0.4,
+      "upper_fence": 5.28,
+      "outlier_count": 23,
+      "outlier_min": 5.29,
+      "outlier_max": 5.43
+    }
+  },
+  "outlier_policy": "Physiologically valid outliers within domain bounds are documented and retained (not dropped) so legitimate high-activity / hot-weather hydration records remain represented.",
+  "output_columns": [
+    "age",
+    "gender",
+    "weight_kg",
+    "daily_water_intake_liters",
+    "physical_activity_level",
+    "weather",
+    "hydration_level"
+  ],
+  "output_file": "data\\processed\\hydration_cleaned.csv",
+  "output_sha256": "10d50f281f25fc350ecaaf55f6fa8cc09f8556054f0402b3abc0bf6bc1b32c66"
+}
