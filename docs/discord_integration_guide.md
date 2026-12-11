@@ -2,11 +2,14 @@
 
 **Discord Server:** `Hydration Prediction System (HPSND)`  
 **Channels:**
-- `#announcements` — Milestones, sprint reviews, and team announcements
-- `#jira-updates` — New Jira tasks, status changes, and board snapshots
+- `#announcements` — Milestones, sprint updates, deadlines, and team handoffs
+- `#general` — Everyday team chat, meeting scheduling, quick questions, and cross-team check-ins
+- `#requirements-and-backend` — **MOHAMAD SYUKRI** (`HPSND-18, 19, 26, 27, 37`: requirements spec & prediction service)
+- `#data-and-ml` — **Asynawi & b032410399** (`HPSND-20..25, 32, 38, 39`: dataset, validation, cleaning, EDA & ML models)
+- `#ui-and-user-docs` — **Nur Aina Najihah** (`HPSND-28, 29, 34, 36`: stakeholder interviews, UI screens & user guide)
+- `#integration-and-testing` — **Izz Mikail** (`HPSND-30, 31, 33, 35`: UI-backend integration, evaluation & deployment docs)
+- `#jira-updates` — Automated Jira new tasks, status changes, and board snapshots
 - `#github-activity` — Real-time GitHub pushes, pull requests, issues, CI runs, and releases
-- `#data-and-ml` — Data pipeline, EDA, and model discussion
-- `#general` — General team chat
 
 > **Security Note:** Never commit Discord Webhook URLs into this public repository. Keep them in GitHub repo settings, Jira Automation rules, or local environment variables.
 
