@@ -21,6 +21,13 @@ from typing import Any
 
 from hydration_predictor import HydrationPrediction, HydrationPredictor
 
+try:
+    import discord
+    from discord import app_commands
+except ImportError:  # Allow stdlib-only unit tests to run without discord.py installed
+    discord = None  # type: ignore[assignment]
+    app_commands = None  # type: ignore[assignment]
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
 DISCORD_MAX_MSG_LEN = 1900
@@ -130,8 +137,9 @@ class GeminiAssistant:
 
 def run_bot() -> None:
     from dotenv import load_dotenv
-    import discord
-    from discord import app_commands
+
+    if discord is None or app_commands is None:
+        raise RuntimeError("discord.py is not installed. Run `.venv\\Scripts\\pip.exe install -r requirements.txt`.")
 
     load_dotenv(REPO_ROOT / ".env")
 
